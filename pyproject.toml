@@ -1,0 +1,96 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fuxi-weather"
+version = "0.1.0"
+description = "FuXi Weather: Utility functions for weather and climate data processing"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Fan Jiang", email = "fanjiang@example.com"}
+]
+maintainers = [
+    {name = "Fan Jiang", email = "fanjiang@example.com"}
+]
+keywords = ["fuxi", "weather", "climate", "meteorology", "xarray", "zarr", "netcdf", "grib"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Atmospheric Science",
+    "Topic :: Scientific/Engineering :: GIS",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "numpy>=1.20.0",
+    "pandas>=1.3.0",
+    "xarray>=0.20.0",
+    "zarr>=2.10.0",
+    "dask[complete]>=2021.6.0",
+    "tqdm>=4.60.0",
+]
+
+[project.optional-dependencies]
+gpu = ["cupy>=9.0.0"]
+grib = ["cfgrib>=0.9.10", "eccodes>=1.4.0"]
+dev = [
+    "pytest>=6.0",
+    "black>=21.0",
+    "flake8>=3.9",
+    "mypy>=0.910",
+    "pre-commit>=2.15",
+]
+all = ["fuxi-weather[gpu,grib,dev]"]
+
+[project.urls]
+Homepage = "https://github.com/fanjiang/fuxi-weather"
+Repository = "https://github.com/fanjiang/fuxi-weather.git"
+Issues = "https://github.com/fanjiang/fuxi-weather/issues"
+Documentation = "https://github.com/fanjiang/fuxi-weather/blob/main/README.md"
+
+[tool.setuptools]
+packages = ["fuxi_weather"]
+
+[tool.setuptools.package-data]
+fuxi_weather = ["py.typed"]
+
+[tool.black]
+line-length = 88
+target-version = ['py38', 'py39', 'py310', 'py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short" 

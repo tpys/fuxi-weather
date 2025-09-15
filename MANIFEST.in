@@ -1,0 +1,8 @@
+include README.md
+include LICENSE
+include requirements.txt
+include pyproject.toml
+recursive-include fuxi_weather *.py
+recursive-exclude fuxi_weather __pycache__
+recursive-exclude fuxi_weather *.pyc
+recursive-exclude fuxi_weather *.pyo 
